@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love, Karshana ❤</title>
+<style>
+    body {
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        font-family: "Poppins", sans-serif;
+        text-align: center;
+        padding: 20px;
+        color: #fff;
+        overflow: hidden;
+    }
+    h1 {
+        font-size: 40px;
+        margin-top: 40px;
+        animation: fadeIn 2s ease-in-out;
+    }
+    .box {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 25px;
+        width: 80%;
+        margin: 40px auto;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        animation: pop 0.8s ease;
+    }
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        margin: 10px;
+        border-radius: 12px;
+        cursor: pointer;
+        background: white;
+        color: #ff6b81;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    /* Floating Hearts */
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        color: #ff3860;
+        font-size: 20px;
+        animation: floatUp 4s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-800px); opacity: 0; }
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0.5); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Gift box */
+    #giftBox {
+        width: 150px;
+        margin: 30px auto;
+        cursor: pointer;
+        display: none;
+        animation: pop 0.6s ease;
+    }
+
+    /* Typing text */
+    #typingText {
+        display: none;
+        font-size: 20px;
+        margin-top: 20px;
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.6;
+    }
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+    <source src="perfect.mp3" type="audio/mpeg">
+</audio>
+
+<h1>Hi My dear Karshana ❤</h1>
+
+<div class="box" id="questionBox">
+    <h2 id="questionText">Ready for some cute questions?😉</h2>
+    <button onclick="nextQuestion(true)">Yes</button>
+    <button onclick="nextQuestion(false)" id="noBtn">No</button>
+</div>
+
+<!-- Surprise Gift -->
+<img src="https://cdn-icons-png.flaticon.com/512/4208/4208354.png" id="giftBox">
+
+<!-- Final Message -->
+<div id="typingText"></div>
+
+<script>
+let questions = [
+    "Do I make your days a little better?🤭",
+    "Can I annoy you forever? 😚",
+    "Do you know you’re the beautiful girl ever? 🧸💗",
+    "Will you let me steal your hoodies? 😌",
+    "Will you choose me over biriyani? (Dangerous question 😅)",
+    "Do you want to create a lifetime of memories together? 📸✨",
+    "Will you smile for me every day? 💞",
+    "Can I hold your hand for the rest of my life? 🤝❤",
+    "Will you choose me again in your next life?💗",
+    "Will you always be mine? 🥺💗"
+];
+
+let cuteNoReactions = [
+    "No? 😭 Baby pleasee 👉👈",
+    "Aww don't say no love 😿",
+    "But… but… I love you sooo much 🥺💗",
+    "Please press YES my baby girl 😳💞",
+    "You can’t escape… press YES 😌❤️"
+];
+
+let index = 0;
+
+function nextQuestion(answer) {
+
+    if (!answer) {
+        let reaction = cuteNoReactions[Math.floor(Math.random() * cuteNoReactions.length)];
+        document.getElementById("questionText").innerText = reaction;
+
+        let noBtn = document.getElementById("noBtn");
+        noBtn.style.position = "relative";
+        noBtn.style.top = (Math.random()*60 - 30) + "px";
+        noBtn.style.left = (Math.random()*120 - 60) + "px";
+        return;
+    }
+
+    if (index < questions.length) {
+        document.getElementById("questionText").innerText = questions[index];
+        index++;
+    } else {
+        showGiftBox();
+    }
+}
+
+function showGiftBox() {
+    document.getElementById("questionBox").style.display = "none";
+    document.getElementById("giftBox").style.display = "block";
+}
+
+// When clicking the gift box
+document.getElementById("giftBox").onclick = function () {
+    this.style.transform = "scale(1.2)";
+    this.style.transition = "0.5s";
+
+    setTimeout(() => {
+        this.style.display = "none";
+        startFinalMessage();
+    }, 600);
+};
+
+function startFinalMessage() {
+    let finalText = `
+❤ Karshana, My Love ❤
+
+From the moment you came into my life,
+everything became more beautiful. 💗
+
+You make my days brighter,
+my heart softer,
+and my life happier.
+
+And today… on your special day…
+
+I want you to know this —
+
+You mean the world to me.
+You always have.
+You always will. ✨
+
+❤ Happy Birthday My Wife, My Everything ❤
+I love you endlessly. 💞
+`;
+
+    let box = document.getElementById("typingText");
+    box.style.display = "block";
+
+    let i = 0;
+    function type() {
+        if (i < finalText.length) {
+            box.innerHTML += finalText.charAt(i);
+            i++;
+            setTimeout(type, 40);
+        }
+    }
+    type();
+
+    startHearts();
+}
+
+// Floating hearts
+function startHearts(){
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.fontSize = (20 + Math.random()*20) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
